@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Workshop colours: black on safety yellow for actions, plain paper for reading. */
+@theme {
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-condensed: var(--font-barlow-condensed), system-ui, sans-serif;
+  --color-ink: #17191c;
+  --color-muted: #565d66;
+  --color-line: #cfd3d8;
+  --color-paper: #ffffff;
+  --color-floor: #eef0f2;
+  --color-safety: #ffc917;
+  --color-safety-dark: #f0b800;
+  --color-danger: #b3261e;
+}
+
+body {
+  background: var(--color-floor);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid #1257c4;
+  outline-offset: 2px;
+}
