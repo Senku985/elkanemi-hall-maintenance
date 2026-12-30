@@ -19,6 +19,11 @@ export const STATUS_LABELS: Record<RequestStatus, string> = {
   cancelled: "Cancelled",
 };
 
+/** Turns "12" from a web address into 12, and anything odd into null. */
+export function parseId(value: string) {
+  return /^\d{1,15}$/.test(value) ? Number(value) : null;
+}
+
 /** 7 becomes "0007", like the number on a paper job card. */
 export function jobNumber(id: number) {
   return String(id).padStart(4, "0");

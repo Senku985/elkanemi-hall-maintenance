@@ -35,3 +35,11 @@ export async function requireResident(): Promise<Profile> {
   if (homePath(profile) !== "/requests") redirect(homePath(profile));
   return profile;
 }
+
+/** Call at the top of every admin page and action. */
+export async function requireAdmin(): Promise<Profile> {
+  const profile = await getProfile();
+  if (!profile) redirect("/login");
+  if (profile.role !== "admin") redirect(homePath(profile));
+  return profile;
+}

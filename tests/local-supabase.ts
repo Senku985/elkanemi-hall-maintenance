@@ -41,3 +41,9 @@ export async function setApproval(id: string, approval: "approved" | "rejected")
   const { error } = await superuser.from("profiles").update({ approval }).eq("id", id);
   if (error) throw error;
 }
+
+/** Admins are made by hand: nothing on the website can promote anyone. */
+export async function makeAdmin(id: string) {
+  const { error } = await superuser.from("profiles").update({ role: "admin" }).eq("id", id);
+  if (error) throw error;
+}

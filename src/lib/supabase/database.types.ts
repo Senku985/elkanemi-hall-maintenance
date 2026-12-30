@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"request_events": {
                   Row: {
-                    "actor_id": string | null,"created_at": string,"id": number,"request_id": number,"status": Database["public"]['Enums']["request_status"]
+                    "actor_id": string | null,"created_at": string,"id": number,"kind": Database["public"]['Enums']["event_kind"],"note": string | null,"request_id": number,"status": Database["public"]['Enums']["request_status"],"worker_id": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "actor_id"?: string | null,"created_at"?: string,"id"?: never,"request_id": number,"status": Database["public"]['Enums']["request_status"]
+                    "actor_id"?: string | null,"created_at"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["event_kind"],"note"?: string | null,"request_id": number,"status": Database["public"]['Enums']["request_status"],"worker_id"?: number | null
                   }
                   Update: {
-                    "actor_id"?: string | null,"created_at"?: string,"id"?: never,"request_id"?: number,"status"?: Database["public"]['Enums']["request_status"]
+                    "actor_id"?: string | null,"created_at"?: string,"id"?: never,"kind"?: Database["public"]['Enums']["event_kind"],"note"?: string | null,"request_id"?: number,"status"?: Database["public"]['Enums']["request_status"],"worker_id"?: number | null
                   }
                   Relationships: [
                     {
@@ -61,18 +61,24 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "requests"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "request_events_worker_id_fkey"
+      columns: ["worker_id"]
+isOneToOne: false
+      referencedRelation: "workers"
+      referencedColumns: ["id"]
     }
                   ]
                 },"requests": {
                   Row: {
-                    "category": Database["public"]['Enums']["request_category"],"created_at": string,"description": string,"id": number,"location": string,"photo_path": string | null,"resident_id": string,"status": Database["public"]['Enums']["request_status"],"title": string,"updated_at": string
+                    "category": Database["public"]['Enums']["request_category"],"created_at": string,"description": string,"id": number,"location": string,"photo_path": string | null,"resident_id": string,"status": Database["public"]['Enums']["request_status"],"title": string,"updated_at": string,"worker_id": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": Database["public"]['Enums']["request_category"],"created_at"?: string,"description": string,"id"?: never,"location": string,"photo_path"?: string | null,"resident_id"?: string,"status"?: Database["public"]['Enums']["request_status"],"title": string,"updated_at"?: string
+                    "category": Database["public"]['Enums']["request_category"],"created_at"?: string,"description": string,"id"?: never,"location": string,"photo_path"?: string | null,"resident_id"?: string,"status"?: Database["public"]['Enums']["request_status"],"title": string,"updated_at"?: string,"worker_id"?: number | null
                   }
                   Update: {
-                    "category"?: Database["public"]['Enums']["request_category"],"created_at"?: string,"description"?: string,"id"?: never,"location"?: string,"photo_path"?: string | null,"resident_id"?: string,"status"?: Database["public"]['Enums']["request_status"],"title"?: string,"updated_at"?: string
+                    "category"?: Database["public"]['Enums']["request_category"],"created_at"?: string,"description"?: string,"id"?: never,"location"?: string,"photo_path"?: string | null,"resident_id"?: string,"status"?: Database["public"]['Enums']["request_status"],"title"?: string,"updated_at"?: string,"worker_id"?: number | null
                   }
                   Relationships: [
                     {
@@ -81,7 +87,27 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "requests_worker_id_fkey"
+      columns: ["worker_id"]
+isOneToOne: false
+      referencedRelation: "workers"
+      referencedColumns: ["id"]
     }
+                  ]
+                },"workers": {
+                  Row: {
+                    "active": boolean,"created_at": string,"id": number,"name": string,"phone": string,"trade": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"id"?: never,"name": string,"phone": string,"trade": string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"id"?: never,"name"?: string,"phone"?: string,"trade"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 }
           }
@@ -89,10 +115,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "admin_update_request":
+{ Args: { "p_note"?: string,"p_request_id": number,"p_status": Database["public"]['Enums']["request_status"],"p_worker_id"?: number }; Returns: undefined
+                           }
           }
           Enums: {
-            "approval_status": "pending"|"approved"|"rejected","request_category": "plumbing"|"electrical"|"furniture"|"doors_windows"|"cleaning_pests"|"other","request_status": "open"|"in_progress"|"fixed"|"cancelled","user_role": "resident"|"admin"
+            "approval_status": "pending"|"approved"|"rejected","event_kind": "status"|"worker"|"note","request_category": "plumbing"|"electrical"|"furniture"|"doors_windows"|"cleaning_pests"|"other","request_status": "open"|"in_progress"|"fixed"|"cancelled","user_role": "resident"|"admin"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -212,7 +240,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "approval_status": ["pending", "approved", "rejected"],"request_category": ["plumbing", "electrical", "furniture", "doors_windows", "cleaning_pests", "other"],"request_status": ["open", "in_progress", "fixed", "cancelled"],"user_role": ["resident", "admin"]
+            "approval_status": ["pending", "approved", "rejected"],"event_kind": ["status", "worker", "note"],"request_category": ["plumbing", "electrical", "furniture", "doors_windows", "cleaning_pests", "other"],"request_status": ["open", "in_progress", "fixed", "cancelled"],"user_role": ["resident", "admin"]
           }
         }
 } as const
