@@ -55,3 +55,7 @@ Old requests keep the name of the person who did the job. Residents see that a w
 ## Filters live in the web address
 
 `/admin?status=open&room=B12` can be bookmarked or shared, and the back button works. "To do" is the default and lists the oldest first, so nobody waits forever.
+
+## The site runs in London
+
+The database is in London (`eu-west-2`), and most pages ask it several questions. `vercel.json` puts the site's code in the same city, so each question takes a few milliseconds instead of crossing the Atlantic from Vercel's default region.
