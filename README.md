@@ -2,13 +2,20 @@
 
 A website where residents of Elkanemi Hall report maintenance problems and follow them until they are fixed. It replaces a WhatsApp group where requests got lost.
 
-**Status:** the resident side is built. The admin dashboard is next.
+**Status:** the resident and admin sides are built. Testing with residents and launch are next.
 
 ## What residents can do
 
 - Register with a name, room number and email, then wait for an admin's approval
 - Report a problem with a category, location, details and an optional photo
 - See the status and history of their own requests, and cancel one while it is open
+
+## What admins can do
+
+- Approve or reject people who register, and remove access later
+- See every request, filtered by status, category and room
+- Change a request's status, assign a worker and leave a note for the resident
+- Keep a list of workers with their trade and phone number
 
 ## Built with
 
@@ -27,7 +34,13 @@ npm run dev
 
 Open http://127.0.0.1:3000 and register.
 
-There is no admin screen yet, so approve yourself in the local Supabase dashboard at http://127.0.0.1:54323: open the `profiles` table and change `approval` to `approved`.
+### Make the first admin
+
+Nobody can become an admin through the website. Register, then run this in the SQL editor of the Supabase dashboard (http://127.0.0.1:54323 on your computer):
+
+```sql
+update public.profiles set role = 'admin' where email = 'you@example.com';
+```
 
 ## Checks
 
@@ -57,3 +70,4 @@ The last two need `npx supabase start` running. They only ever use the local dat
 1. Create a Supabase project and apply `supabase/migrations`.
 2. In its Auth settings, turn off **Confirm email** (admin approval replaces it) and set the minimum password length to 8.
 3. Import the repository into Vercel and set the two variables from `.env.example`.
+4. Register on the live site, then make yourself an admin as described above.

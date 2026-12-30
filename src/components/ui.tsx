@@ -44,6 +44,14 @@ export function FormMessage({ children }: { children?: React.ReactNode }) {
   );
 }
 
+export function SuccessMessage({ children }: { children?: React.ReactNode }) {
+  return (
+    <p role="status" className="font-medium text-[#1b6b3a]">
+      {children}
+    </p>
+  );
+}
+
 const controlStyle =
   "mt-1 block min-h-12 w-full rounded-sm border border-muted bg-paper px-3 py-2 text-lg aria-invalid:border-2 aria-invalid:border-danger";
 

@@ -39,3 +39,19 @@ It speeds up pages that are partly the same for everyone. Almost every page here
 ## TypeScript stays on version 6
 
 The lint tools (`typescript-eslint`) don't support TypeScript 7 yet.
+
+## Admins are made by hand
+
+No page or API call can change someone's role, so there is no "make admin" button to attack. It is one line of SQL, and it is rarely needed.
+
+## Admins change requests through one database function
+
+`admin_update_request` saves the status, worker and note together, or saves nothing. It also means the `worker_id` column needs no update permission at all, so a resident can't touch it. The function runs with raised rights, so its first line checks that the caller is an admin.
+
+## Workers are switched off, not deleted
+
+Old requests keep the name of the person who did the job. Residents see that a worker was assigned, but not the name or phone number.
+
+## Filters live in the web address
+
+`/admin?status=open&room=B12` can be bookmarked or shared, and the back button works. "To do" is the default and lists the oldest first, so nobody waits forever.

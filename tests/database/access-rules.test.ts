@@ -48,7 +48,10 @@ describe("accounts", () => {
 
   it("refuses to change your own role or approval", async () => {
     const approve = pending.client.from("profiles").update({ approval: "approved" });
-    expect((await approve.eq("id", pending.id)).error?.code).toBe("42501");
+    // Only admins may change approvals, so this finds no rows to change.
+    expect((await approve.eq("id", pending.id).select("id")).data).toEqual([]);
+    const { data } = await pending.client.from("profiles").select("approval").single();
+    expect(data?.approval).toBe("pending");
     const promote = ada.client.from("profiles").update({ role: "admin" });
     expect((await promote.eq("id", ada.id)).error?.code).toBe("42501");
   });

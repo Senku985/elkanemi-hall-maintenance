@@ -43,9 +43,33 @@ export const requestSchema = z.object({
     .max(1000, "Use 1000 characters or fewer."),
 });
 
+export const workerSchema = z.object({
+  name: z.string().trim().min(2, "Enter the worker's name.").max(80, "Use 80 characters or fewer."),
+  trade: z
+    .string()
+    .trim()
+    .min(2, "Enter their trade, such as Plumber.")
+    .max(40, "Use 40 characters or fewer."),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9 ]{7,20}$/, "Enter a phone number using digits only, such as 0800 000 0000."),
+});
+
+export const updateRequestSchema = z.object({
+  status: z.enum(["open", "in_progress", "fixed"], "Choose a status."),
+  // An empty choice means nobody is assigned.
+  worker_id: z
+    .string()
+    .regex(/^\d{0,15}$/, "Choose a worker from the list.")
+    .transform((value) => (value ? Number(value) : undefined)),
+  note: z.string().trim().max(500, "Use 500 characters or fewer."),
+});
+
 /** What every form action returns when something needs fixing. */
 export type FormState = {
   message?: string;
+  success?: string;
   errors?: Record<string, string[] | undefined>;
   values?: Record<string, string>;
 };
