@@ -20,7 +20,13 @@ Sign-up data is written by the user, so a trigger creates the profile and copies
 
 Supabase's built-in email only reaches the project's own team. An admin checking a name against a room is also a better test of who lives in the hall.
 
-The cost: nobody has proved they own the email address, and there is no "forgot password" email until a custom email provider is added.
+The cost: nobody has proved they own the email address, so a typing mistake means a password reset email never arrives.
+
+## Password reset emails go through Gmail
+
+Supabase needs an outside mail server to write to residents. Gmail is free and needs no domain name, while most email services ask you to own one. The password for it is kept only in the Supabase dashboard.
+
+The link in the email opens a page with a form, and is used up only when the form is sent. Some email services open every link to check it for viruses, which would otherwise spend the link before the person taps it. The page gives the same answer for every email address, so it can't be used to find out who has an account. Choosing a new password logs out every other device.
 
 ## History is written by a trigger
 

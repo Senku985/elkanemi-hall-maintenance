@@ -70,4 +70,5 @@ The last two need `npx supabase start` running. They only ever use the local dat
 1. Create a Supabase project and apply `supabase/migrations`.
 2. In its Auth settings, turn off **Confirm email** (admin approval replaces it) and set the minimum password length to 8.
 3. Import the repository into Vercel and set the two variables from `.env.example`.
-4. Register on the live site, then make yourself an admin as described above.
+4. For "Forgot your password?", set the **Site URL** in the Auth settings to your web address, add a mail server under **SMTP Settings**, and copy `supabase/templates/recovery.html` into the **Reset password** email template.
+5. Register on the live site, then make yourself an admin as described above.
