@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { makeAdmin, registerUser, setApproval, superuser } from "../local-supabase";
 
@@ -39,6 +39,11 @@ beforeAll(async () => {
   const { data, error } = await admin.client.from("workers").insert(worker).select("id").single();
   if (error) throw error;
   workerId = data.id;
+});
+
+// Start each test with no requests, so the limit on them doesn't get in the way.
+beforeEach(async () => {
+  await superuser.from("requests").delete().eq("resident_id", ada.id);
 });
 
 describe("residents can't use admin powers", () => {

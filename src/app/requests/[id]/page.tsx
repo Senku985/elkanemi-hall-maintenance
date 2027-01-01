@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 
 import { RequestCard, RequestHistory } from "@/components/request-view";
 import { requireResident } from "@/lib/auth";
-import { getPhotoLink } from "@/lib/photo-link";
 import { parseId } from "@/lib/requests";
 import { createClient } from "@/lib/supabase/server";
 import { CancelForm } from "./cancel-form";
@@ -38,7 +37,7 @@ export default async function RequestPage({ params }: PageProps<"/requests/[id]"
       <Link href="/requests" className="inline-block py-2 underline underline-offset-4">
         Back to my requests
       </Link>
-      <RequestCard request={request} photoUrl={await getPhotoLink(request.photo_path)} />
+      <RequestCard request={request} />
       <RequestHistory events={events} />
       {request.status === "open" && <CancelForm id={request.id} />}
     </div>

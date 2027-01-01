@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 
 import { RequestCard, RequestHistory } from "@/components/request-view";
 import { requireAdmin } from "@/lib/auth";
-import { getPhotoLink } from "@/lib/photo-link";
 import { parseId } from "@/lib/requests";
 import { createClient } from "@/lib/supabase/server";
 import { UpdateForm } from "./update-form";
@@ -55,7 +54,6 @@ export default async function AdminRequestPage({ params }: PageProps<"/admin/req
       </Link>
       <RequestCard
         request={request}
-        photoUrl={await getPhotoLink(request.photo_path)}
         extraDetails={[
           ["Resident", `${resident.full_name}, room ${resident.room_number}`],
           [

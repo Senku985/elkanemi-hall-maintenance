@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { TabLinks } from "@/components/tab-links";
 
 export function AdminNav({ pending }: { pending: number }) {
   const path = usePathname();
@@ -20,20 +21,8 @@ export function AdminNav({ pending }: { pending: number }) {
   ];
 
   return (
-    <nav aria-label="Admin" className="-mt-4 border-b border-line">
-      <ul className="flex flex-wrap gap-x-6">
-        {links.map(({ href, label, current }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              aria-current={current ? "page" : undefined}
-              className="-mb-px block border-b-4 border-transparent py-3 font-semibold hover:border-muted aria-[current=page]:border-ink"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="-mt-4">
+      <TabLinks label="Admin" links={links} />
+    </div>
   );
 }

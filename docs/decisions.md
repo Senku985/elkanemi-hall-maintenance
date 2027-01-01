@@ -30,7 +30,11 @@ Any change of status adds a row to `request_events`, whoever makes it. The app c
 
 Phone photos are often 5 MB or more. Shrinking them to 1600 pixels first saves residents' data and the free 1 GB of storage. Redrawing the photo also removes hidden details such as GPS location. The server then checks the size and the real file type, because the browser's word can't be trusted.
 
-Photos are private. Pages use links that stop working after ten minutes.
+Photos are private. Pressing "View photo" asks the server for a link that stops working after ten minutes. Nothing is downloaded until then, which also saves data for anyone who only wants the status.
+
+## Limits are checked by a trigger
+
+A resident can have 3 unfinished requests at a time and send 5 in 24 hours. The page explains the limit, but the trigger enforces it, so calling the API directly doesn't get around it. The trigger locks the resident's profile first. Without that, several requests sent at the same moment would each count the others as not there yet. `tests/database/request-limits.test.ts` sends eight at once to prove it.
 
 ## Next.js "Cache Components" is off
 

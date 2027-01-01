@@ -2,13 +2,14 @@
 
 A website where residents of Elkanemi Hall report maintenance problems and follow them until they are fixed. It replaces a WhatsApp group where requests got lost.
 
-**Status:** the resident and admin sides are built. Testing with residents and launch are next.
+**Live site:** https://elkanemi-hall-maintenance.vercel.app
 
 ## What residents can do
 
 - Register with a name, room number and email, then wait for an admin's approval
 - Report a problem with a category, location, details and an optional photo
 - See the status and history of their own requests, and cancel one while it is open
+- Have up to 3 unfinished requests at a time, and send up to 5 in 24 hours
 
 ## What admins can do
 

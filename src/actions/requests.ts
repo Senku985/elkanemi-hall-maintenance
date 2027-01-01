@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { requireResident } from "@/lib/auth";
 import { detectImageType, MAX_PHOTO_BYTES } from "@/lib/photo";
+import { LIMIT_MESSAGES } from "@/lib/request-limits";
 import { createClient } from "@/lib/supabase/server";
 import { type FormState, parseForm, requestSchema } from "@/lib/validation";
 
@@ -45,8 +46,11 @@ export async function createRequest(_previous: FormState, formData: FormData): P
     .single();
 
   if (error) {
-    console.error("Saving the request failed:", error);
     if (photoPath) await supabase.storage.from("request-photos").remove([photoPath]);
+    if (error.code === "RL001" || error.code === "RL002") {
+      return { values: data, message: LIMIT_MESSAGES[error.code] };
+    }
+    console.error("Saving the request failed:", error);
     return { values: data, message: "We couldn't save your request. Please try again." };
   }
   redirect(`/requests/${created.id}`);
