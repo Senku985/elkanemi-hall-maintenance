@@ -22,7 +22,11 @@ export default async function LoginPage() {
           Register
         </Link>
       </p>
-      <p className="text-muted">Forgotten your password? Ask a hall admin to reset it.</p>
+      <p>
+        <Link href="/forgot-password" className="font-semibold underline underline-offset-4">
+          Forgot your password?
+        </Link>
+      </p>
     </div>
   );
 }

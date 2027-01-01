@@ -9,6 +9,11 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Enter your password."),
 });
 
+const newPassword = z
+  .string()
+  .min(8, "Use at least 8 characters.")
+  .max(72, "Use 72 characters or fewer.");
+
 export const registerSchema = z.object({
   full_name: z
     .string()
@@ -21,8 +26,12 @@ export const registerSchema = z.object({
     .min(1, "Enter your room number.")
     .max(12, "Use 12 characters or fewer."),
   email: z.email("Enter a valid email address."),
-  password: z.string().min(8, "Use at least 8 characters.").max(72, "Use 72 characters or fewer."),
+  password: newPassword,
 });
+
+export const forgotPasswordSchema = z.object({ email: z.email("Enter a valid email address.") });
+
+export const resetPasswordSchema = z.object({ password: newPassword });
 
 export const requestSchema = z.object({
   category: z.enum(categories, "Choose a category."),
